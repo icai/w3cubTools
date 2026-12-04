@@ -252,25 +252,23 @@ export default function JapaneseSyllabary() {
           border-radius: 5px;
           position: relative;
           overflow: hidden;
-          .voice-ico {
-            position: absolute;
-            background: #457940;
-            width: 100%;
-            height: 100%;
-            justify-content: center;
-            align-items: center;
-            opacity: 0.5;
-            display: none;
-            > svg {
-              width: 30px;
-              height: 30px;
-            }
-          }
-          &:hover {
-            .voice-ico {
-              display: flex;
-            }
-          }
+        }
+        .ja-word .voice-ico {
+          position: absolute;
+          background: #457940;
+          width: 100%;
+          height: 100%;
+          justify-content: center;
+          align-items: center;
+          opacity: 0.5;
+          display: none;
+        }
+        .ja-word .voice-ico > svg {
+          width: 30px;
+          height: 30px;
+        }
+        .ja-word:hover .voice-ico {
+          display: flex;
         }
         @media print {
           .ja-word {

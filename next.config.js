@@ -2,6 +2,10 @@ const path = require("path");
 const webpack = require("webpack");
 
 const config = {
+  // 静态导出，产物输出到 out 目录，用于 GitHub Pages 托管
+  output: "export",
+  // GitHub Pages 以目录 + index.html 的方式提供页面
+  trailingSlash: true,
   // https://github.com/vercel/next.js/blob/canary/packages/next/src/build/webpack/plugins/define-env-plugin.ts
   env: {
     HASHVERSION: "20240114"
@@ -109,6 +113,17 @@ const config = {
 
     config.resolve.alias = {
       ...(config.resolve.alias || {}),
+      // 客户端（含 Worker）复用运行时 importScripts 加载的 TypeScript，
+      // 避免编译器被打进多个 Worker；flowgen 的 prettier 改为 standalone 版本。
+      // 服务端保持原样。
+      ...(isServer
+        ? {}
+        : {
+            typescript$: path.join(__dirname, "utils/typescript-runtime-shim.js"),
+            prettier$: path.join(__dirname, "utils/prettier-runtime-shim.js"),
+            // uglify-js 的 Node 入口在加载时读文件，浏览器端用空实现兜底
+            "uglify-js$": false
+          }),
       "@": path.join(__dirname),
       "@md": path.join(__dirname, "md"),
       // "@styles": path.join(__dirname, "styles"),

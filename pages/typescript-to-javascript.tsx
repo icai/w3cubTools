@@ -1,13 +1,12 @@
 import ConversionPanel from "@components/ConversionPanel";
 import * as React from "react";
 import { useCallback } from "react";
-import request from "@utils/request";
+import convert, { convertNotice } from "@utils/convert";
 import { Alert } from "evergreen-ui";
 
 export default function TypescriptToJavascript() {
   const transformer = useCallback(
-    ({ value }) =>
-      request("/api/typescript-to-javascript", value, "plain/text"),
+    ({ value }) => convert({ type: "typescript-to-javascript", value }),
     []
   );
 
@@ -23,7 +22,7 @@ export default function TypescriptToJavascript() {
         topNotifications: () => (
           <Alert
             backgroundColor="#e7f7ff"
-            title="This code is converted on the server."
+            title={convertNotice}
           />
         )
       }}

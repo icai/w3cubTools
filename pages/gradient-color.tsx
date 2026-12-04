@@ -65,15 +65,15 @@ const GradientItem: React.FC<GradientItemProps> = ({
           display: inline-block;
           margin: 25px;
           box-shadow: 0px 0px 51px 0px rgba(0, 0, 0, 0.08),
-            0px 6px 18px 0px rgba(0, 0, 0, 0.05);
+          0px 6px 18px 0px rgba(0, 0, 0, 0.05);
           transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-            box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+          box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
           transform: translateY(0px);
         }
 
         .ch-gradient-brick:hover {
           box-shadow: 0px 0px 114px 0px rgba(0, 0, 0, 0.08),
-            0px 30px 25px 0px rgba(0, 0, 0, 0.05);
+          0px 30px 25px 0px rgba(0, 0, 0, 0.05);
           transform: translateY(-5px);
         }
 
@@ -119,9 +119,9 @@ const GradientItem: React.FC<GradientItemProps> = ({
           from {
             transform: translateY(5px);
           }
-          to {
-            transform: translateY(0px);
-          }
+        to {
+          transform: translateY(0px);
+        }
         }
 
         .ch-code:hover,

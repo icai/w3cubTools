@@ -204,47 +204,47 @@ const ButtonPanel: React.FC<{ onClick: (value: string) => void }> = ({ onClick }
           .button-panel {
             flex: 5;
             margin-right: 1px;
-            .button {
-              cursor: pointer;
-              position: relative;
-              margin: 0;
-              padding: 0;
-              border: none;
-              background-color: #fafafa;
-              font-size: 30px;
-              line-height: 0px;
-              text-align: center;
-              color: #979ca4;
-              overflow: hidden;
-              border: 1px solid #e3e7e9;
-              margin-top: -1px;
-              margin-right: -1px;
-              &:before {
-                content: "";
-                position: absolute;
-                left: 0;
-                right: 0;
-                top: 0;
-                bottom: 0;
-                margin: auto;
-                width: 40px;
-                height: 40px;
-                border-radius: 50%;
-                background: #aaa;
-                opacity: 0;
-              }
-              &.clicked:before {
-                animation: react-calculator-click 0.5s ease-out 0s 1 alternate
-                  forwards;
-              }
-              &.button-equal {
-                color: #fff;
-                background-color: #fa722e;
-              }
-              &:focus {
-                outline: none;
-              }
-            }
+          }
+          .button-panel .button {
+            cursor: pointer;
+            position: relative;
+            margin: 0;
+            padding: 0;
+            border: none;
+            background-color: #fafafa;
+            font-size: 30px;
+            line-height: 0px;
+            text-align: center;
+            color: #979ca4;
+            overflow: hidden;
+            border: 1px solid #e3e7e9;
+            margin-top: -1px;
+            margin-right: -1px;
+          }
+          .button-panel .button:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #aaa;
+            opacity: 0;
+          }
+          .button-panel .button.clicked:before {
+            animation: react-calculator-click 0.5s ease-out 0s 1 alternate
+            forwards;
+          }
+          .button-panel .button.button-equal {
+            color: #fff;
+            background-color: #fa722e;
+          }
+          .button-panel .button:focus {
+            outline: none;
           }
         `}</style>
     </div>

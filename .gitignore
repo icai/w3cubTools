@@ -1,6 +1,7 @@
 .idea
 .next
 node_modules
+public/vendor
 yarn-error.log
 dist
 .DS_Store
@@ -12,3 +13,4 @@ public/static/monaco/*.worker.js.map
 heroku
 tsconfig.tsbuildinfo
 .vercel
+AGENTS.md

@@ -43,24 +43,25 @@ const ResultPanel: React.FC<ResultPanelProps> = ({ exp }) => {
           border: 1px solid #e3e7e9;
           border-right: 0;
           border-bottom: 0;
+        }
 
-          .last-row {
-            flex: 1;
-            color: #969ba3;
-            font-size: 30px;
-            align-items: flex-end;
-            display: flex;
-            justify-content: flex-end;
-            overflow: auto;
-            max-width: 100%;
-          }
-          .cur-row {
-            flex: 1;
-            color: #46494d;
-            font-size: 40px;
-            overflow: auto;
-            max-width: 100%;
-          }
+        .result-panel .last-row {
+          flex: 1;
+          color: #969ba3;
+          font-size: 30px;
+          align-items: flex-end;
+          display: flex;
+          justify-content: flex-end;
+          overflow: auto;
+          max-width: 100%;
+        }
+
+        .result-panel .cur-row {
+          flex: 1;
+          color: #46494d;
+          font-size: 40px;
+          overflow: auto;
+          max-width: 100%;
         }
       `}</style>
     </div>

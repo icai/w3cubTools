@@ -1,17 +1,15 @@
 import ConversionPanel from "@components/ConversionPanel";
 import * as React from "react";
 import { useCallback } from "react";
-import request from "@utils/request";
+import convert, { convertNotice } from "@utils/convert";
 import { Alert } from "evergreen-ui";
 
 export default function TypescriptToJsonSchema() {
   const transformer = useCallback(async ({ value }) => {
-    const x = await request(
-      "/api/typescript-to-json-schema",
-      value,
-      "text/plain"
-    );
-    return JSON.stringify(x, null, 2);
+    return (await convert({
+      type: "typescript-to-json-schema",
+      value
+    })) as string;
   }, []);
 
   return (
@@ -26,7 +24,7 @@ export default function TypescriptToJsonSchema() {
         topNotifications: () => (
           <Alert
             backgroundColor="#e7f7ff"
-            title="This code is converted on the server."
+            title={convertNotice}
           />
         )
       }}

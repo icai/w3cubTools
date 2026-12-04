@@ -3,7 +3,7 @@ import * as React from "react";
 import { useCallback } from "react";
 import { useSettings } from "@hooks/useSettings";
 import Form, { InputType } from "@components/Form";
-import request from "@utils/request";
+import convert from "@utils/convert";
 
 const formFields = [
   {
@@ -55,7 +55,8 @@ export default function HtmlToPug() {
 
   const transformer = useCallback(
     ({ value }) =>
-      request("/api/html-to-pug", {
+      convert({
+        type: "html-to-pug",
         value,
         settings
       }),

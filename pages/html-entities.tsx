@@ -100,50 +100,50 @@ export default function HtmlEntities() {
           font: 0.8em Monaco;
           display: block;
           text-align: center;
-          tr {
-            background: #eee;
-            display: inline-block;
-            text-align: center;
-            width: 9.5em;
-            height: 9.5em;
-            margin: 0.5em;
-            padding: 1px;
-            position: relative;
-          }
-          .empty {
-            width: 100%;
-            height: 100%;
-          }
-          td {
-            display: block;
-          }
-          .character {
-            font: 4em "Georgia", "Apple Symbols", serif;
-            line-height: 1.1;
-          }
-          .hex,
-          .dec {
-            visibility: hidden;
-          }
-          .desc {
-            display: none;
-            position: absolute;
-            text-align: center;
-            background: silver;
-            color: black;
-          }
-          tr:hover .character {
-            font-size: 2em;
-          }
-          tr:hover .hex,
-          tr:hover .dec {
-            visibility: visible;
-          }
-          xtr:hover .desc {
-            display: block;
-            top: 100%;
-            left: 0;
-          }
+        }
+        table.entitles tr {
+          background: #eee;
+          display: inline-block;
+          text-align: center;
+          width: 9.5em;
+          height: 9.5em;
+          margin: 0.5em;
+          padding: 1px;
+          position: relative;
+        }
+        table.entitles .empty {
+          width: 100%;
+          height: 100%;
+        }
+        table.entitles td {
+          display: block;
+        }
+        table.entitles .character {
+          font: 4em "Georgia", "Apple Symbols", serif;
+          line-height: 1.1;
+        }
+        table.entitles .hex,
+        table.entitles .dec {
+          visibility: hidden;
+        }
+        table.entitles .desc {
+          display: none;
+          position: absolute;
+          text-align: center;
+          background: silver;
+          color: black;
+        }
+        table.entitles tr:hover .character {
+          font-size: 2em;
+        }
+        table.entitles tr:hover .hex,
+        table.entitles tr:hover .dec {
+          visibility: visible;
+        }
+        table.entitles xtr:hover .desc {
+          display: block;
+          top: 100%;
+          left: 0;
         }
       `}</style>
     </>

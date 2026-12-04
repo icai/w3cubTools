@@ -12,7 +12,7 @@ import IconCopyable from '@/components/ui/IconCopyable';
 import Divider from '@/components/ui/Divider';
 import { useProxyDataUrl } from '@/hooks/useProxyDataUrl';
 const QRCodeDecoder = () => {
-  const [file, setFile] = useState<Blob | null>(null);
+  const [file, setFile] = useState<File | null>(null);
   const { url, dataUrl, setDataUrl } = useProxyDataUrl("/static/bmc_qr.png");
   const [qrCodeResult, setQrCodeResult] = useState('');
   const [previewImg, setPreviewImg] = useState<string>("");
@@ -38,6 +38,7 @@ const QRCodeDecoder = () => {
   );
 
   const handleDecodeFile = async () => {
+    if (!file) return;
     try {
       // @ts-ignore
       setPreviewImg(URL.createObjectURL(file))

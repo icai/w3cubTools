@@ -328,17 +328,16 @@ export default function Gomoku() {
             position: fixed;
             right: 10px;
             top: 20%;
-
-            .inner {
-              display: flex;
-              flex-direction: column;
-              margin: 35px 35px 0 0;
-              font-size: 40px;
-              align-items: center;
-              flex: 0 0 5%;
-              flex-wrap: wrap;
-              height: 100%;
-            }
+          }
+          .control .inner {
+            display: flex;
+            flex-direction: column;
+            margin: 35px 35px 0 0;
+            font-size: 40px;
+            align-items: center;
+            flex: 0 0 5%;
+            flex-wrap: wrap;
+            height: 100%;
           }
         `}
       </style>

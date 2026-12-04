@@ -38,6 +38,38 @@ declare module "@workers/graphql.worker" {
   export default WebpackWorker;
 }
 
+declare module "@workers/convert-js.worker" {
+  class WebpackWorker extends Worker {
+    constructor();
+  }
+
+  export default WebpackWorker;
+}
+
+declare module "@workers/convert-ts-flow.worker" {
+  class WebpackWorker extends Worker {
+    constructor();
+  }
+
+  export default WebpackWorker;
+}
+
+declare module "@workers/convert-flow-ts.worker" {
+  class WebpackWorker extends Worker {
+    constructor();
+  }
+
+  export default WebpackWorker;
+}
+
+declare module "@workers/convert-schema.worker" {
+  class WebpackWorker extends Worker {
+    constructor();
+  }
+
+  export default WebpackWorker;
+}
+
 declare module "@workers/svgr.worker" {
   class WebpackWorker extends Worker {
     constructor();

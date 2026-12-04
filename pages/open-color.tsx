@@ -71,16 +71,16 @@ const ColorItem = props => {
             opacity: 0;
             transform: translateY(0px);
           }
-          30% {
-            opacity: 0.5;
-          }
-          70% {
-            transform: translateY(20px);
-            opacity: 0.3;
-          }
-          100% {
-            opacity: 0;
-          }
+        30% {
+          opacity: 0.5;
+        }
+        70% {
+          transform: translateY(20px);
+          opacity: 0.3;
+        }
+        100% {
+          opacity: 0;
+        }
         }
         .copy-text {
           text-aligin: center;
@@ -150,9 +150,9 @@ export default function OpenColor() {
           padding: 0;
           height: 110px;
           column-count: 5;
-          li + li {
-            margin-top: 0.25em;
-          }
+        }
+        .shortcut-wrap .shortcut-menus li + li {
+          margin-top: 0.25em;
         }
 
         .shortcut-wrap a.shortcut {

@@ -4,7 +4,7 @@ import Form, { InputType } from "@components/Form";
 import { useSettings } from "@hooks/useSettings";
 import * as React from "react";
 import { useCallback } from "react";
-import request from "@utils/request";
+import convert from "@utils/convert";
 
 interface Settings {
   keepComments: boolean;
@@ -35,22 +35,19 @@ export default function TypescriptToZod() {
   const transformer = useCallback(
     async ({ value }) => {
       const { keepComments, skipParseJSDoc } = settings;
-      const params = new URLSearchParams({
+
+      const { schema, error } = (await convert({
+        type: "typescript-to-zod",
+        value,
         keepComments,
         skipParseJSDoc
-      }).toString();
-
-      const { schema, error } = await request(
-        `/api/typescript-to-zod?${params}`,
-        value,
-        "text/plain"
-      );
+      })) as { schema?: string; error?: string };
 
       if (error) {
         throw new Error(error);
       }
 
-      return schema;
+      return schema as string;
     },
     [settings]
   );
